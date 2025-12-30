@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>С Новым годом</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background: white;
+      color: black;
+      overflow-x: hidden;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 1.2s ease;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 14px 36px;
+      border: 1px solid black;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: black;
+      color: white;
+    }
+
+    /* СНЕГ */
+    .snow {
+      position: fixed;
+      top: -10px;
+      color: black;
+      font-size: 14px;
+      animation: fall linear infinite;
+      pointer-events: none;
+      opacity: 0.3;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section>
+    <div class="fade">
+      <h1>С Новым годом</h1>
+      <p>мама и папа</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="fade">
+      <p>
+        Этот год был разным.<br>
+        Но главное — мы вместе.
+      </p>
+      <button onclick="scrollToText()">Открыть поздравление</button>
+    </div>
+  </section>
+
+  <section id="text">
+    <div class="fade">
+      <p>
+        Спасибо вам за терпение, поддержку и тепло.<br>
+        За дом, в который всегда хочется возвращаться.<br><br>
+        Пусть в новом году будет больше спокойствия,<br>
+        здоровья и радости.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="fade">
+      <h1>С Новым годом ❤️</h1>
+      <p>А теперь — подарки 🎁</p>
+    </div>
+  </section>
+
+  <script>
+    const faders = document.querySelectorAll('.fade');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    faders.forEach(fade => observer.observe(fade));
+
+    function scrollToText() {
+      document.getElementById('text').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // снег
+    for (let i = 0; i < 40; i++) {
+      const snow = document.createElement('div');
+      snow.className = 'snow';
+      snow.innerHTML = '❄';
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.animationDuration = 5 + Math.random() * 10 + 's';
+      snow.style.fontSize = 10 + Math.random() * 10 + 'px';
+      document.body.appendChild(snow);
+    }
+  </script>
+
+</body>
+</html>
